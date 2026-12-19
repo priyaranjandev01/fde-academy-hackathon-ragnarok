@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LaneSure evidence validation</title>
+<style>body{font:16px system-ui;background:#101827;color:#e6edf7;max-width:1000px;margin:40px auto;padding:20px}textarea,select,input,button{font:inherit;padding:12px;border-radius:8px;margin:6px 0}textarea{width:96%;height:85px}button{background:#6ce0c4;cursor:pointer}section,details{background:#1b293f;padding:18px;margin:14px 0;border-radius:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere}.muted{color:#bac9df}label{display:inline-block;margin-right:16px}</style>
+<h1>LaneSure evidence validation</h1><p>Check the answer against its supporting clauses.</p>
+<p class="muted">Search policy evidence or check a claim and its payout breakdown. Identity controls simulate authenticated API inputs. Scans and complete temporal rules are still being integrated.</p>
+<label>User ID <input id="user" value="ST-003"></label><label>Role <select id="role"><option>claims_executive</option><option>customer</option><option>claims_manager</option></select></label>
+<label>Conversation <input id="conversation" placeholder="Optional"></label>
+<textarea id="question" placeholder="Ask a policy question"></textarea><br>
+<button id="retrieve">Inspect evidence</button> <button id="ask">Ask assistant</button>
+<p id="status" role="status"></p><section id="answer" hidden></section><h2>Retrieved evidence</h2><div id="evidence"></div>
+<script>
+const el=id=>document.getElementById(id);
+function showAnswer(data){const box=el('answer');box.hidden=false;box.replaceChildren();for(const [label,value] of Object.entries(data)){const p=document.createElement('pre');p.textContent=label+'\n'+(typeof value==='object'?JSON.stringify(value,null,2):value);box.append(p)}}
+function showEvidence(rows){el('evidence').replaceChildren();for(const c of rows){const d=document.createElement('details');d.open=true;const s=document.createElement('summary');s.textContent=c.source;const meta=document.createElement('p');meta.className='muted';meta.textContent='Version '+(c.version||'unspecified')+' · '+c.status+' · '+c.authority+' · score '+c.score;const p=document.createElement('pre');p.textContent=c.text;d.append(s,meta,p);el('evidence').append(d)}}
+async function run(answer){const question=el('question').value.trim();if(!question)return;el('status').textContent='Retrieving evidence…';el('retrieve').disabled=el('ask').disabled=true;try{const payload={question,user:{id:el('user').value,role:el('role').value},conversation_id:el('conversation').value||null};const r=await fetch('/inspect',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});if(!r.ok)throw Error('Evidence request failed');const evidence=await r.json();showEvidence(evidence.chunks);if(answer){el('status').textContent='Generating answer…';const response=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});if(!response.ok)throw Error('Answer request failed');showAnswer(await response.json())}el('status').textContent='Check source relevance, applicable version and whether the clause supports the answer.'}catch(e){el('status').textContent=e.message}finally{el('retrieve').disabled=el('ask').disabled=false}}
+el('retrieve').onclick=()=>run(false);el('ask').onclick=()=>run(true);
+</script></html>

@@ -3,3 +3,9 @@ uvicorn
 pypdf
 rank-bm25
 openai
+rapidocr
+onnxruntime
+pypdfium2
+pillow
+openpyxl
+cryptography

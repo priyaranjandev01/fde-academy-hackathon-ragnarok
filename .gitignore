@@ -12,3 +12,7 @@ venv/
 *.log
 .DS_Store
 answers.jsonl
+app/.cache/
+eval/*_key.jsonl
+eval/*.jsonl
+Lovable_UI_Ref/
