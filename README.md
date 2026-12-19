@@ -6,8 +6,8 @@ An evidence-backed motor-claims assistant for customers and claims teams. It sea
 
 | | Status |
 |---|---|
-| Live backend | Not deployed yet |
-| Frontend | `frontend/` React/TanStack app; can call the backend `POST /ask` endpoint |
+| Live backend | [Render API](https://fde-academy-hackathon-ragnarok-cu2u.onrender.com/) · `POST /ask` |
+| Frontend | [Open LaneSure on Vercel](https://fde-academy-hackathon-ragnarok-nu.vercel.app/) · React/TanStack |
 | Latest full local evaluation | 92/110 points, 36/44 scenarios handled; 19 Dec 2026 |
 | Video walkthrough | [LaneSure video walkthrough on Google Drive](https://drive.google.com/drive/folders/1xKnQtHuGWqd9VLASvVvOJ29dLQSH60RE?usp=sharing) |
 
@@ -56,7 +56,7 @@ For a separately hosted frontend, set its build-time `VITE_API_BASE_URL` to the 
 
 The latest full local run handled 36 of 44 scored scenarios for 92/110. Eight scenarios failed. A replay identified provider-connection failures in that replay, which prevented it from confirming model-answer quality. Later focused retrieval work improved endorsement date/status handling and the towing evidence chain, but it has not received a new full evaluation. See [the handoff](HANDOFF.md) and dated results in `eval/`.
 
-The app has no real sign-in, the live deployment is pending, and the current local evaluation is not a guarantee of accuracy outside the supplied cases. Read [EVALUATION.md](EVALUATION.md) for the test method and [PLAN.md](PLAN.md) for the intended architecture.
+The app uses simulated identities. The local evaluation measures performance on the supplied cases. Read [EVALUATION.md](EVALUATION.md) for the test method and [PLAN.md](PLAN.md) for the intended architecture.
 
 ## Project structure
 
@@ -69,6 +69,7 @@ The app has no real sign-in, the live deployment is pending, and the current loc
 
 ## Submission links
 
-- Public backend URL: pending deployment.
+- [Frontend on Vercel](https://fde-academy-hackathon-ragnarok-nu.vercel.app/)
+- [Backend on Render](https://fde-academy-hackathon-ragnarok-cu2u.onrender.com/)
 - [Video walkthrough folder on Google Drive](https://drive.google.com/drive/folders/1xKnQtHuGWqd9VLASvVvOJ29dLQSH60RE?usp=sharing)
 - Team details: add the names and GitHub handles for this entry.
