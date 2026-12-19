@@ -9,7 +9,7 @@ An evidence-backed motor-claims assistant for customers and claims teams. It sea
 | Live backend | Not deployed yet |
 | Frontend | `frontend/` React/TanStack app; can call the backend `POST /ask` endpoint |
 | Latest full local evaluation | 92/110 points, 36/44 scenarios handled; 19 Dec 2026 |
-| Video walkthrough | Not uploaded yet; see [recording and upload requirements](hackathon/VIDEO.md) |
+| Video walkthrough | [LaneSure video walkthrough on Google Drive](https://drive.google.com/drive/folders/1xKnQtHuGWqd9VLASvVvOJ29dLQSH60RE?usp=sharing) |
 
 ## How it works
 
@@ -70,5 +70,5 @@ The app has no real sign-in, the live deployment is pending, and the current loc
 ## Submission links
 
 - Public backend URL: pending deployment.
-- Video link: pending recording and upload.
+- [Video walkthrough folder on Google Drive](https://drive.google.com/drive/folders/1xKnQtHuGWqd9VLASvVvOJ29dLQSH60RE?usp=sharing)
 - Team details: add the names and GitHub handles for this entry.
